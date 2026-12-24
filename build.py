@@ -93,7 +93,7 @@ def main():
 
 AUTHOR = 'https://opsprooflab.github.io/author.html'
 VC = "<script>(function(){try{var S='epk',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){})}catch(e){}})()</script>"
-GIG = 'https://www.fiverr.com/binchang_ie/be-your-factory-sourcing-audit-and-quality-inspection-agent-in-taiwan'
+GIG = 'https://binchang2026.github.io/taiwan-factory-check/'
 per = lambda m: z(f'{m[0].replace("-", "/")} 到 {m[-1].replace("-", "/")}', f'{m[0]} to {m[-1]}')
 def vs(a, b):
     r = a / b
@@ -111,7 +111,7 @@ def info(x):
     a = z([('怎麼算', '歐盟 27 國的進口金額，除以進口重量，得到每個月的單價。再取近 12 個月的中間值。單價和平常差 3 倍以上的月份，多半是重量填錯，不算。'), ('含什麼', '進口價含到歐盟港口的運費和保險，不含歐盟關稅。你用出廠價比，要先加上運費。'), ('怎麼看', '同一個稅號裡款式差很多。一公斤比較貴，可能是賣得好，也可能是賣的東西不一樣。'), ('來源', f"歐盟統計局 Eurostat（DS-045409），免費公開，資料到 {x['M'].replace('-', ' 年 ')} 月。每月更新。"), ('匯率', '美元用歐盟統計局月平均，台幣用臺灣期貨交易所公布的參考匯率。'), ('也做了', '<a href="https://binchang2026.github.io/new-factory-radar/">新工廠雷達</a>、<a href="https://binchang2026.github.io/factory-abacus/">工廠算盤</a>')],
           [('How', 'EU-27 import value divided by import weight, month by month, then the median of the last 12 months. Months more than 3 times off the usual price are dropped, because the weight was most likely mistyped.'), ('Includes', 'Freight and insurance to the EU border, but not EU duty. Add freight before you compare an ex-works quote.'), ('Read it', 'One customs code holds many designs. A higher price per kilo can mean better value, or simply a different product.'), ('Source', f"Eurostat DS-045409, data to {x['M']}. Updated monthly."), ('Currency', 'USD: Eurostat monthly average. TWD: Taiwan Futures Exchange reference rate.'), ('Also', '<a href="https://binchang2026.github.io/factory-abacus/en/">Factory Abacus: 12 factory calculators</a>')])
     return f'<dialog id="info"><h2>{z("這些數字怎麼來的", "Where the numbers come from")}</h2><dl>' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in a) + f'</dl><button type="button" class="x" data-close>{z("知道了", "OK")}</button></dialog>'
-def foot(x, path): return f'<p class="ft"><i class="sr0">{z("資料：歐盟統計局，到", "Source: Eurostat, to")} {x["M"].replace("-", "/")}</i><button type="button" data-info>{z("怎麼算", "How")}</button><a href="{z("en/", "../")}{path}" hreflang="{z("en", "zh-Hant")}">{z("English", "中文")}</a><a href="{AUTHOR}" rel="author noopener">Bin Chang</a>{z("", f"""<a class="fc" href="{GIG}" rel="noopener">Factory checks</a>""")}</p>'
+def foot(x, path): return f'<p class="ft"><i class="sr0">{z("資料：歐盟統計局，到", "Source: Eurostat, to")} {x["M"].replace("-", "/")}</i><button type="button" data-info>{z("怎麼算", "How")}</button><a href="{z("en/", "../")}{path}" hreflang="{z("en", "zh-Hant")}">{z("English", "中文")}</a><a href="{AUTHOR}" rel="author noopener">Bin Chang</a>{z("", f"""<a class="fc" href="{GIG}" rel="noopener">Check a supplier</a>""")}</p>'
 def scale(t, c, cn):
     """吊秤：兩個貨櫃，一公斤比較貴的那邊往下沉"""
     box = lambda k, n, v: f'<g class="bx {k}"><path class="cb" d="M0 0V44M-92 88L0 44L92 88"/><rect x="-122" y="88" width="244" height="158" rx="6"/><path class="rb" d="{"".join(f"M{q} 97v140" for q in range(-105, 110, 15))}"/><rect class="lb" x="-107" y="110" width="214" height="114" rx="3"/><text class="n" y="149">{n}</text><text class="v" y="207">€{v:.2f}</text></g>'
@@ -130,7 +130,7 @@ def tabs(a): return '<div class="tabs" role="tablist">' + ''.join(f'<button type
 def tail(): return f'<script>window.LG="{L}"</script><script src="{UP()}app.js?v={VER}"></script>{VC}</body></html>'
 def nav(prev, nxt, x, path, cp=True): return f'<footer class="z6"><a data-b="PV" href="{prev}">{z("上一頁", "Previous")}</a>{"<span data-b=CP></span>" if cp else ""}<a data-b="NX" href="{nxt}">{z("下一頁", "Next")}</a>{foot(x, path)}</footer>{info(x)}<p class="toast" role="status"></p>'
 ORG = {'@type': 'Person', 'name': 'Bin Chang', 'url': AUTHOR}; EUS = {'isBasedOn': 'https://ec.europa.eu/eurostat/web/international-trade-in-goods', 'license': 'https://ec.europa.eu/eurostat/help/copyright-notice', 'creator': ORG}
-def gig(cls='mo'): return f'<a class="{cls}" href="{GIG}" rel="noopener">Need a Taiwan factory checked?</a>' if GIG and L == 'e' else ''
+def gig(cls='mo'): return f'<a class="{cls}" href="{GIG}" rel="noopener">Check a Taiwan supplier</a>' if GIG and L == 'e' else ''
 
 def home(x):
     D = x['D']; d0 = D['7318']['c']; t, c = d0['TW']['p'], d0['CN']['p']; data = {p[3]: [html.unescape(PN(p)), D[p[0]]['c']['TW']['p'], D[p[0]]['c']['CN']['p'], {k: v['p'] for k, v in D[p[0]]['c'].items() if k != 'EXT_EU27_2020'}] for p in P}; name = z('出口一公斤', 'Export per Kilo')
