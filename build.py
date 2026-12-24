@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """出口一公斤：歐盟統計局的進口金額 ÷ 重量，算出台灣貨在歐洲一公斤賣多少，和中國等國比。輸出 _site/。"""
-import csv, html, io, json, os, re, shutil, sys, time
+import csv, html, io, json, os, re, shutil, statistics, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 SITE = 'https://binchang2026.github.io/export-per-kilo/'; OUT = '_site'; KEY = 'b1f3c07e5d924a6e8a40c2d97e61fb35'
@@ -44,10 +44,14 @@ def shift(m, k): q = int(m[:4]) * 12 + int(m[5:]) - 1 + k; return f'{q // 12}-{q
 
 def calc(raw):
     last = max(raw.get('TW', {'0000-01': 0})); ms = [shift(last, k) for k in range(-23, 1)]; o = {'m': ms, 'c': {}}
+    med = lambda v: statistics.median(v) if len(v) >= 6 else None
     for c in C:
-        d = raw.get(c, {}); s = lambda a: [sum(d.get(m, [0, 0])[i] for m in a) for i in (0, 1)]; a, b = s(ms[12:]), s(ms[:12])
-        if a[1] < 1000: continue
-        o['c'][c] = {'p': round(a[0] / a[1], 3), 'q': round(b[0] / b[1], 3) if b[1] >= 1000 else None, 'e': round(a[0]), 'k': round(a[1]), 'l': [round(d[m][0] / d[m][1], 2) if m in d and d[m][1] >= 100 else None for m in ms]}
+        d = raw.get(c, {}); u = {m: d[m][0] / d[m][1] for m in ms if m in d and d[m][1] >= 100 and d[m][0] > 0}; mid = med(list(u.values()))
+        if not mid: continue
+        ok = {m: v for m, v in u.items() if mid / 3 <= v <= mid * 3}      # 重量填錯的月份：差 3 倍以上不算
+        a, b = med([ok[m] for m in ms[12:] if m in ok]), med([ok[m] for m in ms[:12] if m in ok])
+        if not a: continue
+        o['c'][c] = {'p': round(a, 3), 'q': round(b, 3) if b else None, 'e': round(sum(d.get(m, [0, 0])[0] for m in ms[12:])), 'k': None if any(m in u and m not in ok for m in ms[12:]) else round(sum(d.get(m, [0, 0])[1] for m in ms[12:])), 'l': [round(ok[m], 2) if m in ok else None for m in ms]}
     return o
 
 def main():
@@ -62,7 +66,7 @@ def main():
     for n, p in enumerate(P): W(order[n], page(x, p, order[n - 1], order[n + 1]))
     W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{M}-28</lastmod></url>' if u != 'us-tariff.html' else f'<url><loc>{SITE}{u}</loc><lastmod>{TARIFF_DAY}</lastmod></url>' for u in [''] + order) + '</urlset>\n')
     W('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-    W('llms.txt', f'# 出口一公斤\n\n> 台灣貨在歐盟一公斤賣多少，和中國、越南等國比。數字是歐盟統計局的進口金額除以重量，近 12 個月平均，到 {M}。進口價含到港運費和保險。\n\n' + '\n'.join(f"- [{p[2]}]({SITE}{p[3]}.html)：台灣 {D[p[0]]['c']['TW']['p']:.2f} 歐元，中國 {D[p[0]]['c']['CN']['p']:.2f} 歐元" for p in P) + f'\n- [美國對台灣商品的關稅]({SITE}us-tariff.html)\n')
+    W('llms.txt', f'# 出口一公斤\n\n> 台灣貨在歐盟一公斤賣多少，和中國、越南等國比。數字是歐盟統計局的進口金額除以重量，近 12 個月的中位數，到 {M}。進口價含到港運費和保險。\n\n' + '\n'.join(f"- [{p[2]}]({SITE}{p[3]}.html)：台灣 {D[p[0]]['c']['TW']['p']:.2f} 歐元，中國 {D[p[0]]['c']['CN']['p']:.2f} 歐元" for p in P) + f'\n- [美國對台灣商品的關稅]({SITE}us-tariff.html)\n')
     json.dump({'month': M, 'fx': fx, 'products': {p[3]: {c.replace('EXT_EU27_2020', 'extra_eu'): v['p'] for c, v in D[p[0]]['c'].items()} for p in P}}, open('latest.json', 'w'), ensure_ascii=False, indent=1); shutil.copy('latest.json', OUT); print(M, fx, len(order), 'pages'); print({p[1]: (D[p[0]]['c']['TW']['p'], D[p[0]]['c']['CN']['p']) for p in P})
 
 AUTHOR = 'https://opsprooflab.github.io/author.html'
@@ -80,7 +84,7 @@ def head(title, desc, path, ld):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap"><link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script><script>document.documentElement.classList.add('js')</script></head>'''
 def info(x):
-    return f'''<dialog id="info"><h2>這些數字怎麼來的</h2><dl><dt>怎麼算</dt><dd>歐盟 27 國的進口金額，除以進口重量。用近 12 個月加總，避免單月忽高忽低。</dd><dt>含什麼</dt><dd>進口價含到歐盟港口的運費和保險，不含歐盟關稅。你用出廠價比，要先加上運費。</dd><dt>怎麼看</dt><dd>同一個稅號裡款式差很多。一公斤比較貴，可能是賣得好，也可能是賣的東西不一樣。</dd><dt>來源</dt><dd>歐盟統計局 Eurostat（DS-045409），免費公開，資料到 {x['M'].replace('-', ' 年 ')} 月。每月更新。</dd><dt>匯率</dt><dd>美元用歐盟統計局月平均，台幣用臺灣期貨交易所公布的參考匯率。</dd></dl><button type="button" class="x" data-close>知道了</button></dialog>'''
+    return f'''<dialog id="info"><h2>這些數字怎麼來的</h2><dl><dt>怎麼算</dt><dd>歐盟 27 國的進口金額，除以進口重量，得到每個月的單價。再取近 12 個月的中間值。單價和平常差 3 倍以上的月份，多半是重量填錯，不算。</dd><dt>含什麼</dt><dd>進口價含到歐盟港口的運費和保險，不含歐盟關稅。你用出廠價比，要先加上運費。</dd><dt>怎麼看</dt><dd>同一個稅號裡款式差很多。一公斤比較貴，可能是賣得好，也可能是賣的東西不一樣。</dd><dt>來源</dt><dd>歐盟統計局 Eurostat（DS-045409），免費公開，資料到 {x['M'].replace('-', ' 年 ')} 月。每月更新。</dd><dt>匯率</dt><dd>美元用歐盟統計局月平均，台幣用臺灣期貨交易所公布的參考匯率。</dd></dl><button type="button" class="x" data-close>知道了</button></dialog>'''
 def foot(x): return f'<p class="ft">資料：歐盟統計局，到 {x["M"].replace("-", "/")}<button type="button" data-info>怎麼算</button><a href="{AUTHOR}" rel="author noopener">Bin Chang</a></p>'
 def scale(t, c, cn):
     """吊秤：兩個貨櫃，一公斤比較貴的那邊往下沉"""
