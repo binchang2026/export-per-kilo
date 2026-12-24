@@ -54,6 +54,9 @@ def calc(raw):
         o['c'][c] = {'p': round(a, 3), 'q': round(b, 3) if b else None, 'e': round(sum(d.get(m, [0, 0])[0] for m in ms[12:])), 'k': None if any(m in u and m not in ok for m in ms[12:]) else round(sum(d.get(m, [0, 0])[1] for m in ms[12:])), 'l': [round(ok[m], 2) if m in ok else None for m in ms]}
     return o
 
+import hashlib
+VER = hashlib.sha1(open('src/style.css', 'rb').read() + open('src/app.js', 'rb').read()).hexdigest()[:8]
+
 def main():
     with ThreadPoolExecutor(4) as x: raws = list(x.map(lambda p: fetch(p[0]), P))
     D = {p[0]: calc(r) for p, r in zip(P, raws)}; bad = [h for h, d in D.items() if 'TW' not in d['c'] or 'CN' not in d['c']]
@@ -81,10 +84,10 @@ def head(title, desc, path, ld):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#BDE3F3"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap"><link rel="stylesheet" href="style.css?v={VER}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script><script>document.documentElement.classList.add('js')</script></head>'''
 def info(x):
-    return f'''<dialog id="info"><h2>這些數字怎麼來的</h2><dl><dt>怎麼算</dt><dd>歐盟 27 國的進口金額，除以進口重量，得到每個月的單價。再取近 12 個月的中間值。單價和平常差 3 倍以上的月份，多半是重量填錯，不算。</dd><dt>含什麼</dt><dd>進口價含到歐盟港口的運費和保險，不含歐盟關稅。你用出廠價比，要先加上運費。</dd><dt>怎麼看</dt><dd>同一個稅號裡款式差很多。一公斤比較貴，可能是賣得好，也可能是賣的東西不一樣。</dd><dt>來源</dt><dd>歐盟統計局 Eurostat（DS-045409），免費公開，資料到 {x['M'].replace('-', ' 年 ')} 月。每月更新。</dd><dt>匯率</dt><dd>美元用歐盟統計局月平均，台幣用臺灣期貨交易所公布的參考匯率。</dd></dl><button type="button" class="x" data-close>知道了</button></dialog>'''
+    return f'''<dialog id="info"><h2>這些數字怎麼來的</h2><dl><dt>怎麼算</dt><dd>歐盟 27 國的進口金額，除以進口重量，得到每個月的單價。再取近 12 個月的中間值。單價和平常差 3 倍以上的月份，多半是重量填錯，不算。</dd><dt>含什麼</dt><dd>進口價含到歐盟港口的運費和保險，不含歐盟關稅。你用出廠價比，要先加上運費。</dd><dt>怎麼看</dt><dd>同一個稅號裡款式差很多。一公斤比較貴，可能是賣得好，也可能是賣的東西不一樣。</dd><dt>來源</dt><dd>歐盟統計局 Eurostat（DS-045409），免費公開，資料到 {x['M'].replace('-', ' 年 ')} 月。每月更新。</dd><dt>匯率</dt><dd>美元用歐盟統計局月平均，台幣用臺灣期貨交易所公布的參考匯率。</dd><dt>也做了</dt><dd><a href="https://binchang2026.github.io/new-factory-radar/">新工廠雷達</a>、<a href="https://binchang2026.github.io/factory-abacus/">工廠算盤</a></dd></dl><button type="button" class="x" data-close>知道了</button></dialog>'''
 def foot(x): return f'<p class="ft">資料：歐盟統計局，到 {x["M"].replace("-", "/")}<button type="button" data-info>怎麼算</button><a href="{AUTHOR}" rel="author noopener">Bin Chang</a></p>'
 def scale(t, c, cn):
     """吊秤：兩個貨櫃，一公斤比較貴的那邊往下沉"""
@@ -107,7 +110,7 @@ def home(x):
     ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebSite', 'name': '出口一公斤', 'url': SITE, 'inLanguage': 'zh-Hant-TW'}, {'@type': 'Dataset', 'name': '台灣出口歐盟每公斤單價', 'description': desc, 'url': SITE, 'isBasedOn': 'https://ec.europa.eu/eurostat/web/international-trade-in-goods', 'license': 'https://ec.europa.eu/eurostat/help/copyright-notice', 'temporalCoverage': x['M'], 'creator': {'@type': 'Person', 'name': 'Bin Chang'}}]}
     return head(title, desc, '', ld) + f'''<body class="home"><header class="hd"><p class="bd">出口一公斤</p><h1><span>台灣<em id="hn">{E(P[0][2])}</em><br>在歐洲，一公斤賣</span><b class="num"><small>€</small><i id="hv">{t:.2f}</i></b></h1><p class="ld">和中國比，<b id="hr">{vs(t, c)}</b></p></header>
 <main class="mid">{scale(t, c, '中國')}<ol class="rk" aria-label="各國一公斤單價"></ol></main>{mine(x['fx'])}<section class="ship" aria-label="選產品"><p class="tip">點一個貨櫃，換產品</p><div class="stk">{ship}</div><svg class="hull" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400l-22 40H20z"/></svg></section>
-<nav class="nx"><a class="go" id="go" href="fasteners.html"><span>看 8 個國家和兩年走勢</span><span>→</span></a><div class="g2"><a href="us-tariff.html">美國關稅現在幾 %</a></div></nav><footer>{foot(x)}</footer>{info(x)}<script id="d" type="application/json">{J({'p': data, 'fx': x['fx'], 'n': C})}</script><script src="app.js"></script>{VC}</body></html>'''
+<nav class="nx"><a class="go" id="go" href="fasteners.html"><span>看 8 個國家和兩年走勢</span><span>→</span></a><div class="g2"><a href="us-tariff.html">美國關稅現在幾 %</a></div></nav><footer>{foot(x)}</footer>{info(x)}<script id="d" type="application/json">{J({'p': data, 'fx': x['fx'], 'n': C})}</script><script src="app.js?v={VER}"></script>{VC}</body></html>'''
 
 def page(x, p, prev, nxt):
     d = x['D'][p[0]]; c = d['c']; t, n = c['TW'], c['CN']; rank = sorted((k for k in c if k != 'EXT_EU27_2020'), key=lambda k: -c[k]['p']); pos = rank.index('TW') + 1; m = d['m'][12:]
@@ -121,7 +124,7 @@ def page(x, p, prev, nxt):
 <section class="z3"><h2>點一個國家，和台灣比</h2><ul class="fl">{li}</ul></section>
 <section class="z4" id="box"><div class="bar"><div class="ty"><button type="button" data-w="s" class="on">吊秤</button><button type="button" data-w="l">兩年走勢</button></div><span data-b="FS"></span></div><div class="vw">{scale(t['p'], n['p'], '中國')}<div class="ln" hidden></div></div><p class="say" role="status"></p></section>
 <section class="z5">{mine(x['fx'])}<dl class="kv"><dt>一年前</dt><dd id="k1"></dd><dt>一年賣到歐盟</dt><dd id="k2"></dd><dt>重量</dt><dd id="k3"></dd><dt>排名</dt><dd>{len(rank)} 國第 {pos} 貴</dd><dt>稅號</dt><dd>HS {p[0]}</dd></dl>{more}</section>
-<footer class="z6"><a data-b="PV" href="{prev}">上一頁</a><span data-b="CP"></span><a data-b="NX" href="{nxt}">下一頁</a>{foot(x)}</footer>{info(x)}<p class="toast" role="status"></p><script id="d" type="application/json">{J({'m': d['m'], 'c': c, 'n': C, 'fx': x['fx']})}</script><script src="app.js"></script>{VC}</body></html>'''
+<footer class="z6"><a data-b="PV" href="{prev}">上一頁</a><span data-b="CP"></span><a data-b="NX" href="{nxt}">下一頁</a>{foot(x)}</footer>{info(x)}<p class="toast" role="status"></p><script id="d" type="application/json">{J({'m': d['m'], 'c': c, 'n': C, 'fx': x['fx']})}</script><script src="app.js?v={VER}"></script>{VC}</body></html>'''
 
 TARIFF_DAY = '2026-12-25'
 def tariff(x, prev, nxt):
@@ -136,5 +139,5 @@ def tariff(x, prev, nxt):
 <section class="z3"><h2>走到哪了</h2><ol class="tl">{st}</ol></section>
 <section class="z4"><h2>你的產品原本稅率幾 %？</h2><div class="rg"><input id="mf" type="range" min="0" max="25" step="0.1" value="2.5" aria-label="原本稅率"><b id="mv">2.5%</b></div><div class="tb"><div class="t1"><span>現在</span><i></i><b></b></div><div class="t2"><span>擬議</span><i></i><b></b></div></div><p class="say" id="ts" role="status"></p><p class="nt">適用照 301 條款的商品。鋼鐵、鋁、銅、汽車零件、木製品、半導體等另照 232 條款，不看這個。</p></section>
 <section class="z5"><dl class="qa">{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in q)}</dl><p class="lk"><a href="{fr}" rel="noopener">美國聯邦公報原文</a><a href="https://hts.usitc.gov/" rel="noopener">查原本稅率</a></p></section>
-<footer class="z6"><a data-b="PV" href="{prev}">上一頁</a><a data-b="NX" href="{nxt}">下一頁</a>{foot(x)}</footer>{info(x)}<p class="toast" role="status"></p><script src="app.js"></script>{VC}</body></html>'''
+<footer class="z6"><a data-b="PV" href="{prev}">上一頁</a><a data-b="NX" href="{nxt}">下一頁</a>{foot(x)}</footer>{info(x)}<p class="toast" role="status"></p><script src="app.js?v={VER}"></script>{VC}</body></html>'''
 if __name__ == '__main__': main()
