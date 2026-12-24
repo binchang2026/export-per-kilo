@@ -1,4 +1,88 @@
-{"now":"照 301 條款的台灣商品，總稅率最低 10%。原本稅率不到 10% 的補到 10%，超過 10% 的不再加。",
-"next":"還沒有。美國貿易代表署 2026/12/3 公告的是擬議案，最高 15%，一樣含原本關稅，也含現在的 10%。如果協商結果美方不滿意，公告寫可能改成最高 25%。",
-"s232":"不一樣。鋼鐵、鋁、銅、汽車零件、木製品、半導體等照 232 條款，另有稅率，這次擬議案把它們列為排除。",
-"steps":[["2026/7","強迫勞動 301 定案，台灣 10%","ok"],["2026/11/25","美國公布調查結果，擬議 15%","ok"],["2026/12/3","登上聯邦公報","ok"],["2027/1/5","書面意見、出席申請截止","hot"],["2027/1/25","公聽會開始",""],["日期未定","最後稅率與生效日",""]]}
+{
+"z": {
+"now": "照 301 條款的台灣商品，總稅率最低 10%。原本稅率不到 10% 的補到 10%，超過 10% 的不再加。",
+"next": "還沒有。美國貿易代表署 2026/12/3 公告的是擬議案，最高 15%，一樣含原本關稅，也含現在的 10%。如果協商結果美方不滿意，公告寫可能改成最高 25%。",
+"s232": "不一樣。鋼鐵、鋁、銅、汽車零件、木製品、半導體等照 232 條款，另有稅率，這次擬議案把它們列為排除。",
+"steps": [
+[
+"2026/7",
+"強迫勞動 301 定案，台灣 10%",
+"ok"
+],
+[
+"2026/11/25",
+"美國公布調查結果，擬議 15%",
+"ok"
+],
+[
+"2026/12/3",
+"登上聯邦公報",
+"ok"
+],
+[
+"2027/1/5",
+"書面意見、出席申請截止",
+"hot"
+],
+[
+"2027/1/25",
+"公聽會開始",
+""
+],
+[
+"日期未定",
+"最後稅率與生效日",
+""
+]
+],
+"q": [
+"台灣貨現在輸美關稅多少？",
+"15% 生效了嗎？",
+"鋼鐵、鋁、汽車零件也一樣嗎？"
+],
+"note": "適用照 301 條款的商品。鋼鐵、鋁、銅、汽車零件、木製品、半導體等另照 232 條款，不看這個。"
+},
+"e": {
+"now": "At least 10% in total under Section 301. A lower normal duty is topped up to 10%. A higher one stays as it is.",
+"next": "Not yet. The notice of 3 December 2026 proposes up to 15%, normal duty included. It says up to 25% may be considered if talks are unsatisfactory.",
+"s232": "No. They follow Section 232 with other rates, and the proposal lists them as exempt.",
+"q": [
+"What do Taiwan goods pay now?",
+"Is the 15% in force?",
+"Same for steel, aluminium and auto parts?"
+],
+"note": "For goods under Section 301. Steel, aluminium, copper, auto parts, wood products and semiconductors follow Section 232.",
+"steps": [
+[
+"Jul 2026",
+"Section 301 on forced labour settled at 10% for Taiwan",
+"ok"
+],
+[
+"25 Nov 2026",
+"USTR report proposes 15%",
+"ok"
+],
+[
+"3 Dec 2026",
+"Published in the Federal Register",
+"ok"
+],
+[
+"5 Jan 2027",
+"Written comments and hearing requests due",
+"hot"
+],
+[
+"25 Jan 2027",
+"Public hearing opens",
+""
+],
+[
+"No date yet",
+"Final rate and start date",
+""
+]
+]
+}
+}
