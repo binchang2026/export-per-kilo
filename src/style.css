@@ -93,3 +93,4 @@ dialog{padding:14px 18px}dialog h2{font-size:17px;margin-bottom:5px}dialog dl{fo
 @media (min-width:900px) and (max-width:1000px){.qa dd{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .fc{display:none}@media (max-width:899px) and (orientation:portrait){.home .fc{display:inline}}@media (max-height:500px) and (orientation:landscape){.home .fc{display:inline}}
+@media (max-width:800px) and (max-height:500px) and (orientation:landscape){.z6 .ft a[rel~=author]{display:none}}
