@@ -1,0 +1,31 @@
+{
+"day": "2026-12-25",
+"price": 82.32,
+"quarter": ["2026 第三季", "Q3 2026"],
+"see": 2.04,
+"bm": 1.364,
+"factor": {"2026": 0.975, "2027": 0.95, "2028": 0.9, "2029": 0.775, "2030": 0.515, "2031": 0.39, "2032": 0.265, "2033": 0.14, "2034": 0},
+"src": {
+"price": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en",
+"docs": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/cbam-legislation-and-guidance_en",
+"factor_and_bm": "https://taxation-customs.ec.europa.eu/system/files/2026-08/Guidance%20No.%204%20-%20CBAM%20calculation%20of%20the%20free%20allocation%20adjustment%20to%20the%20number%20of%20CBAM%20certificates%20to%20be%20surrendered.pdf",
+"see": "https://taxation-customs.ec.europa.eu/document/download/3eb64513-8255-4c71-875a-bd0a8c7ff772_en?filename=Guidance%20No.%205d%20-%20Sector-specific%20guidance%20document%20on%20iron%20and%20steel.pdf",
+"faq": "https://taxation-customs.ec.europa.eu/document/download/013fa763-5dce-4726-a204-69fec04d5ce2_en"
+},
+"z": {
+"steps": [["2026/1/1", "正式開始，螺絲螺帽在名單內", "ok"], ["2026/12/18", "歐盟公布工廠排放報告範本", "ok"], ["2027/1/4", "公布 2026 第四季憑證價格", "hot"], ["2027/2/1", "歐盟進口商開始買憑證", "hot"], ["2027/9/30", "第一次申報，算 2026 全年", ""], ["2034 年", "免費額度歸零，全額計算", ""]],
+"q": [["誰要付？", "歐盟的進口商付，不是台灣工廠。客戶一年進口的鋼鐵、鋁等列管商品，合計不超過 50 公噸就免。一超過，整年都要算。"],
+["工廠要準備什麼？", "跟線材供應商要排放數字和查證報告，再記自己的瓦斯和損耗。年底過後填歐盟範本，找歐盟認可的查證單位到廠。鋼鐵只算直接排放，用電不算。"],
+["不給數字會怎樣？", "客戶只能用歐盟的預設值，而且會再往上加：2026 年加 10%，2027 年加 20%，2028 年起加 30%。"]],
+"cap": "估算，只適用高爐碳鋼。",
+"note": "2.04 是歐盟指引的碳鋼螺絲例子；憑證用 {q}官方價 €{p}；免費額度以每公噸 1.364 為底，照歐盟比例逐年減少。用查證過的數字申報時，免費額度另有算法。"
+},
+"e": {
+"steps": [["1 Jan 2026", "CBAM starts, screws and bolts included", "ok"], ["18 Dec 2026", "EU emissions report template for factories", "ok"], ["4 Jan 2027", "Q4 2026 certificate price published", "hot"], ["1 Feb 2027", "Importers can buy certificates", "hot"], ["30 Sep 2027", "First declaration, for all of 2026", ""], ["2034", "Free allowance ends, full cost applies", ""]],
+"q": [["Who pays?", "The EU importer, not the Taiwan factory. Exempt if all your CBAM goods stay within 50 tonnes a year. Go over, and the whole year counts."],
+["What should I ask my supplier for?", "The EU emissions report, checked on site by an accredited verifier. It needs verified data from the wire rod mill too. For steel, electricity does not count."],
+["What if they have no data?", "You declare the EU default value plus a mark-up: 10% for 2026, 20% for 2027, 30% from 2028."]],
+"cap": "Estimate, blast-furnace carbon steel only.",
+"note": "2.04 is the EU guidance example for carbon steel screws. {q} price €{p}. Free allowance starts from 1.364 per tonne and shrinks each year. With verified data the allowance is worked out differently."
+}
+}
