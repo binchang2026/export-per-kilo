@@ -4,6 +4,9 @@ Euros per kilo for 44 products, Taiwan next to China and other suppliers, month 
 
 **[Open it in English](https://binchang2026.github.io/export-per-kilo/en/)** · **[中文版](https://binchang2026.github.io/export-per-kilo/)**
 
+## For AI agents and scripts
+[Free JSON, no key: price per kilo by product and country, EU carbon cost, US duty rule](https://binchang2026.github.io/export-per-kilo/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/export-per-kilo/api/v1/openapi.json)
+
 ## Tariffs, carbon cost, exchange rate
 [US tariff on Taiwan goods](https://binchang2026.github.io/export-per-kilo/en/us-tariff.html) · [EU carbon cost (CBAM)](https://binchang2026.github.io/export-per-kilo/en/eu-cbam.html) · [CBAM default values: screws, fittings, steel, aluminium](https://binchang2026.github.io/export-per-kilo/en/cbam-default-values.html) · [Who buys Taiwan screws](https://binchang2026.github.io/export-per-kilo/en/eu-screw-buyers.html) · [NT dollar moved: fair price?](https://binchang2026.github.io/export-per-kilo/en/taiwan-dollar-price.html)
 
