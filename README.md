@@ -4,6 +4,13 @@ Euros per kilo for 44 products, Taiwan next to China and other suppliers, month 
 
 **[Open it in English](https://binchang2026.github.io/export-per-kilo/en/)** · **[中文版](https://binchang2026.github.io/export-per-kilo/)**
 
+Got a quote and want to know if it is fair? Open the page and press **Ask Bin**: write the product, the price per piece and the weight. 中文請按「留話給我」。
+
+## Numbers you can quote
+Eurostat trade data up to October 2026, average of the last 12 months. Please name the source.
+- Screws, nuts and bolts (HS 7318) entering the EU: **€3.36 a kilo from Taiwan**, **€2.23 a kilo from China**. It is an average of all sizes and grades.
+- EU carbon cost for bolts from Taiwan in 2026, when the factory gives no figures of its own: about **€136 a tonne**.
+
 ## For AI agents and scripts
 [Free JSON, no key: price per kilo by product and country, EU carbon cost, US duty rule](https://binchang2026.github.io/export-per-kilo/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/export-per-kilo/api/v1/openapi.json)
 
