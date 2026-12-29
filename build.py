@@ -352,5 +352,7 @@ def dvp(x, prev, nxt):
 {nav(prev, nxt, x, DP, False)}<dialog id="qd"><h2>{z('常見的問題', 'Questions')}</h2><dl>{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in qa)}</dl><button type="button" class="x" data-qx>{z('知道了', 'OK')}</button></dialog><dialog id="ml"><h2>{z('給歐洲客戶的英文信', 'Email to the factory')}</h2><textarea id="mo" class="m2" readonly aria-label="{z('英文信', 'Email')}" spellcheck="false"></textarea><div class="mb"><button type="button" class="ask" id="mcp">{z('複製英文信', 'Copy email')}</button><button type="button" class="x" id="mx">{z('關閉', 'Close')}</button></div></dialog><script id="dvd" type="application/json">{J(dj)}</script>{tail().replace('<script src="' + UP() + 'talk.js', f'<script src="{UP()}dv.js?v={VER}"></script><script src="{UP()}talk.js')}""".replace(f'{z("資料：歐盟統計局，到", "Source: Eurostat, to")} {x["M"].replace("-", "/")}', z(f'來源：歐盟公報，{DV["day"].replace("-", "/")} 查', f'Source: EU Official Journal, checked {DV["day"].replace("-", "/")}'))
 if __name__ == '__main__':
     main()
+    try: import readme; print('README', readme.make(OUT, 'kilo'))      # 說明檔第一屏的數字跟著資料換；壞掉不影響上線
+    except Exception as e: print('README left alone:', repr(e)[:200])
     try: import pagesfeed; print('pages.xml', pagesfeed.make(OUT, SITE, '出口一公斤 Export per Kilo：全部頁面'))
     except Exception as e: print('pages.xml 沒產生', e)   # 少這個檔不影響網站上線

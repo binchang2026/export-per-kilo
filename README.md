@@ -8,6 +8,7 @@ Got a quote and want to know if it is fair? **[Ask Bin](https://binchang2026.git
 
 **Worked example:** [What CBAM costs per tonne for bolts and screws in 2026](guides/cbam-cost-per-tonne-bolts-screws-default-values-2026.md)
 
+<!-- auto -->
 ## Numbers you can quote
 Eurostat trade data up to October 2026, median of the last 12 months. Please name the source.
 - Screws, nuts and bolts (HS 7318) entering the EU: **€3.36 a kilo from Taiwan**, **€2.23 a kilo from China**. All sizes and grades are mixed together.
@@ -21,12 +22,13 @@ Eurostat trade data up to October 2026, median of the last 12 months. Please nam
 | [Cutting tools & dies](https://binchang2026.github.io/export-per-kilo/en/cutting-tools.html) | 42.18 | 10.00 |
 | [Valves & taps](https://binchang2026.github.io/export-per-kilo/en/valves-taps.html) | 29.85 | 10.59 |
 | [Bearings](https://binchang2026.github.io/export-per-kilo/en/bearings.html) | 14.73 | 5.53 |
-| [Pumps](https://binchang2026.github.io/export-per-kilo/en/pumps.html) | 8.18 | 8.66 |
+| [Liquid pumps](https://binchang2026.github.io/export-per-kilo/en/pumps.html) | 8.18 | 8.66 |
 | [Auto parts](https://binchang2026.github.io/export-per-kilo/en/auto-parts.html) | 10.28 | 5.22 |
 | [Other plastic articles](https://binchang2026.github.io/export-per-kilo/en/plastic-articles.html) | 14.34 | 6.78 |
 | [Motors & generators](https://binchang2026.github.io/export-per-kilo/en/motors.html) | 21.25 | 9.24 |
 
 Median of the last 12 months, up to October 2026. A higher price per kilo can mean a better product, a smaller part or a different mix. It is not a quote. [All 44 products](https://binchang2026.github.io/export-per-kilo/en/).
+<!-- /auto -->
 
 ## For AI agents and scripts
 [Free JSON, no key: price per kilo by product and country, EU carbon cost, US duty rule](https://binchang2026.github.io/export-per-kilo/api/v1/index.json) · [OpenAPI](https://binchang2026.github.io/export-per-kilo/api/v1/openapi.json)
