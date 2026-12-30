@@ -1,6 +1,6 @@
-# What does CBAM cost per tonne for bolts and screws in 2026?
+# What does CBAM cost per tonne for bolts and screws in 2026 and 2027?
 
-If the factory gives you no verified emissions data, you pay on the EU default value. For carbon steel bolts that is about **€136 a tonne from Taiwan** and **€468 from China**.
+If the factory gives you no verified emissions data, you pay on the EU default value. For carbon steel bolts that is about **€136 a tonne from Taiwan** and **€468 from China**, for goods imported in 2026. For 2027 imports, Taiwan bolts come to about **€161 a tonne** at the same certificate price.
 
 **[Look up your product and country](https://binchang2026.github.io/export-per-kilo/en/cbam-default-values.html)**. Free, no login.
 
@@ -25,7 +25,13 @@ Bolts from Taiwan, one tonne:
 3. Free allowance: 1.364 × 97.5% = 1.330.
 4. What is left: 1.648 tonnes × €82.32 = **€136**.
 
-The mark-up on default values goes to 20% in 2027 and 30% from 2028. The free allowance shrinks every year and is gone in 2034.
+The same tonne imported in 2027:
+
+1. Mark-up: 20%. 2.707 becomes 3.248.
+2. Free allowance: 1.364 × 95% = 1.296.
+3. What is left: 1.953 tonnes. At €82.32 that is **€161**. The 2027 certificate price is not known yet, so use this to compare, not to budget to the euro.
+
+The mark-up on default values goes to 30% from 2028. The free allowance shrinks every year and is gone in 2034.
 
 ## Who pays, and from when
 
@@ -37,6 +43,6 @@ The mark-up on default values goes to 20% in 2027 and 30% from 2028. The free al
 
 Ask for the EU emissions report, checked on site by an accredited verifier. It needs verified data from the wire rod mill too. If the supplier has none, the table above is your cost.
 
-This is an estimate, not tax advice. Sources: [Implementing Regulation (EU) 2026/1740, corrected default values](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1740) · [EU certificate prices](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en). Checked 26 December 2026.
+This is an estimate, not tax advice. Sources: [Implementing Regulation (EU) 2026/1740, corrected default values](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1740) · [EU certificate prices](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en). Prices and values checked 26 December 2026.
 
 Need a factory in Taiwan that can answer these questions? **[Ask Bin](https://binchang2026.github.io/export-per-kilo/en/#ask-gh)**, free, no account.
