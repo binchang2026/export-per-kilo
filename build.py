@@ -4,7 +4,7 @@ import csv, html, io, json, os, re, shutil, statistics, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 SITE = 'https://binchang2026.github.io/export-per-kilo/'; OUT = '_site'; KEY = 'b1f3c07e5d924a6e8a40c2d97e61fb35'
-PAGES_DAY = '2026-12-29'      # 版面或文字最後一次改的日子；改了頁面就改這裡。網站地圖的更新日＝資料日期和這個日子取晚的，不會寫到未來
+PAGES_DAY = '2026-12-30'      # 版面或文字最後一次改的日子；改了頁面就改這裡。網站地圖的更新日＝資料日期和這個日子取晚的，不會寫到未來
 def lm(d): return max(d, min(PAGES_DAY, time.strftime('%Y-%m-%d', time.gmtime(time.time() + 28800))))
 E = lambda s: html.escape(str(s), quote=True)
 GROUPS = [('五金工具', '五', '#C8371B'), ('金屬件', '金', '#1D4E9E'), ('機械', '機', '#1F6B45'), ('車與運動', '車', '#7A2648'), ('塑膠布料家居', '塑', '#8A5A00'), ('電機醫材', '電', '#4A5563')]
@@ -122,7 +122,7 @@ def main():
     print(M, fx, len(order), 'pages'); print({p[1]: (D[p[0]]['c']['TW']['p'], D[p[0]]['c']['CN']['p']) for p in P})
 
 AUTHOR = 'https://opsprooflab.github.io/author.html'
-VC = "<script>(function(){try{var S='epk',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){})}catch(e){}})()</script>"
+VC = "<script>(()=>{try{const L=localStorage,q=location;if(/[?&]nt=1/.test(q.search))L.setItem('vc-nt','1');if(/[?&]embed=1/.test(q.search)||L.getItem('vc-nt')||navigator.webdriver||!/\\.github\\.io$/.test(q.hostname)||/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent))return;const S='epk',hit=n=>{try{const k='vc-'+n+'-'+new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});if(L.getItem(k))return;L.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:n})}).catch(()=>{})}catch(e){}};const F=document.referrer.split('/').slice(0,3).join('/'),W=[['li',/linkedin\\.|lnkd\\.in/],['ai',/chatgpt\\.com|openai\\.com|perplexity\\.ai|claude\\.ai|gemini\\.google|copilot\\.|(^https?:\\/\\/|\\.)(grok\\.com|x\\.ai)$|deepseek\\.com/],['gg',/^https?:\\/\\/(www\\.)?google\\.[a-z.]+$|googlequicksearchbox/],['bing',/(^https?:\\/\\/|\\.)(bing|duckduckgo|yahoo|ecosia)\\./],['gh',/(^https?:\\/\\/|\\.)github\\.com$/],['web',/./]].find(w=>w[1].test(F));hit(S);if(/[?&]utm_source=(chatgpt|openai|perplexity|copilot)/i.test(q.search))hit(S+'-ai');else if(F&&F!==q.origin&&W)hit(S+'-'+W[0]);const T=e=>e.target&&e.target.closest?e.target:0,M=t=>t.closest('#talk'),use=e=>{const t=T(e);if(e.isTrusted&&t&&!M(t)&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))hit(S+'-use')};addEventListener('change',use,true);addEventListener('paste',use,true);addEventListener('drop',e=>{if(e.isTrusted&&e.dataTransfer&&e.dataTransfer.files.length)hit(S+'-use')},true);addEventListener('focusin',e=>{const t=T(e);if(t&&M(t))hit(S+'-ask')},true)}catch(e){}})();</script>"
 GIG = 'https://binchang2026.github.io/taiwan-factory-check/'
 per = lambda m: z(f'{m[0].replace("-", "/")} 到 {m[-1].replace("-", "/")}', f'{m[0]} to {m[-1]}')
 def vs(a, b):
@@ -228,13 +228,13 @@ def tariff(x, prev, nxt):
 CB = json.load(open('src/cbam.json', encoding='utf-8'))
 def eur(see, y): return max(0, see - CB['factor'][y] * CB['bm']) * CB['price']      # 每公噸歐元＝（排放 − 當年比例 × 免費額度）× 憑證價
 def cbam(x, prev, nxt):
-    T = CB[L]; ys = list(CB['factor']); a, b = eur(CB['see'], ys[0]) / 1000, eur(CB['see'], ys[-1]) / 1000; tw = x['D']['7318']['c']['TW']['p']; path = 'eu-cbam.html'
-    title = z(f'螺絲出口歐盟碳關稅 CBAM：每公斤多 {a:.2f} 歐元，誰付、要準備什麼｜出口一公斤', f'CBAM cost for steel screws and bolts (HS 7318): €{a:.2f} per kg in 2026, €{b:.2f} by 2034')
-    desc = z(f'碳鋼螺絲賣到歐盟，2026 年碳關稅每公斤大約 {a:.2f} 歐元，2034 年約 {b:.2f} 歐元，由歐盟進口商付。拉一拉排放量，看每年多少；工廠要交的資料和日期也整理好了。', f'What CBAM adds to carbon steel screws and bolts from Taiwan: about €{a:.2f} per kg for 2026 and €{b:.2f} by 2034. Slide the emissions figure, see each year, and check who pays, what to ask the factory for and the 2027 dates.')
+    T = CB[L]; ys = list(CB['factor']); Y1 = CY if CY in ys else ys[0]; a, b = eur(CB['see'], Y1) / 1000, eur(CB['see'], ys[-1]) / 1000; tw = x['D']['7318']['c']['TW']['p']; path = 'eu-cbam.html'
+    title = z(f'螺絲出口歐盟碳關稅 CBAM：每公斤多 {a:.2f} 歐元，誰付、要準備什麼｜出口一公斤', f'CBAM cost for steel screws and bolts (HS 7318): €{a:.2f} per kg in {Y1}, €{b:.2f} by 2034')
+    desc = z(f'碳鋼螺絲賣到歐盟，{Y1} 年碳關稅每公斤大約 {a:.2f} 歐元，2034 年約 {b:.2f} 歐元，由歐盟進口商付。拉一拉排放量，看每年多少；工廠要交的資料和日期也整理好了。', f'What CBAM adds to carbon steel screws and bolts from Taiwan: about €{a:.2f} per kg for {Y1} and €{b:.2f} by 2034. Slide the emissions figure, see each year, and check who pays, what to ask the factory for and the 2027 dates.')
     ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': z('出口一公斤', 'Export per Kilo'), 'item': SITE + DIR()}, {'@type': 'ListItem', 'position': 2, 'name': z('歐盟碳關稅 CBAM', 'EU CBAM'), 'item': SITE + DIR() + path}]}, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': t}} for q, t in T['q']]}]}
     st = ''.join(f'<li class="{s[2]}"><time>{s[0]}</time><span>{s[1]}</span></li>' for s in T['steps'])
-    cols = ''.join(f'<button type="button" data-y="{y}" data-f="{f}"{" class=on" if y == ys[0] else ""}><b>{eur(CB["see"], y) / 1000:.2f}</b><i><u></u><s></s></i><span>{y}</span></button>' for y, f in CB['factor'].items())
-    return head(title, desc, path, ld) + f"""<body class="lst trf cb0" data-v="4"><header class="z1"><a class="bk" href="./">{z('← 首頁', '← Home')}</a><h1><span>{z('歐盟碳費', 'EU CBAM')}</span><b>€{a:.2f}<i>→</i>{b:.2f}</b><small>{z(f'碳鋼螺絲每公斤，2026 到 2034 年，{CB["day"].replace("-", "/")} 查', f'Steel screws per kg, 2026 to 2034, checked {CB["day"].replace("-", "/")}')}</small></h1></header>
+    cols = ''.join(f'<button type="button" data-y="{y}" data-f="{f}"{" class=on" if y == Y1 else ""}><b>{eur(CB["see"], y) / 1000:.2f}</b><i><u></u><s></s></i><span>{y}</span></button>' for y, f in CB['factor'].items())
+    return head(title, desc, path, ld) + f"""<body class="lst trf cb0" data-v="4"><header class="z1"><a class="bk" href="./">{z('← 首頁', '← Home')}</a><h1><span>{z('歐盟碳費', 'EU CBAM')}</span><b>€{a:.2f}<i>→</i>{b:.2f}</b><small>{z(f'碳鋼螺絲每公斤，{Y1} 到 2034 年，{CB["day"].replace("-", "/")} 查', f'Steel screws per kg, {Y1} to 2034, checked {CB["day"].replace("-", "/")}')}</small></h1></header>
 <nav class="z2" aria-label="{z('產品', 'Products')}">{SHIP}{outline('eu-cbam')}</nav>{tabs(z(['日期', '算碳費', '問答'], ['Dates', 'Calculate', 'Q&A']))}
 <section class="z3"><h2>{z('接下來的日期', 'Dates to watch')}</h2><ol class="tl">{st}</ol></section>
 <section class="z4"><h2>{z('做 1 公噸螺絲，排多少公噸 CO₂？', 'Tonnes of CO₂ per tonne of screws')}</h2><div class="rg"><input id="ce" type="range" min="1" max="4" step="0.01" value="{CB['see']}" aria-label="{z('每公噸排放量', 'Emissions per tonne')}"><b id="cv">{CB['see']}</b></div>
