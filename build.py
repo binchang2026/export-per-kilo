@@ -4,7 +4,7 @@ import csv, html, io, json, os, re, shutil, statistics, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 SITE = 'https://binchang2026.github.io/export-per-kilo/'; OUT = '_site'; KEY = 'b1f3c07e5d924a6e8a40c2d97e61fb35'
-PAGES_DAY = '2026-12-30'      # 版面或文字最後一次改的日子；改了頁面就改這裡。網站地圖的更新日＝資料日期和這個日子取晚的，不會寫到未來
+PAGES_DAY = '2026-12-31'      # 版面或文字最後一次改的日子；改了頁面就改這裡。網站地圖的更新日＝資料日期和這個日子取晚的，不會寫到未來
 def lm(d): return max(d, min(PAGES_DAY, time.strftime('%Y-%m-%d', time.gmtime(time.time() + 28800))))
 E = lambda s: html.escape(str(s), quote=True)
 GROUPS = [('五金工具', '五', '#C8371B'), ('金屬件', '金', '#1D4E9E'), ('機械', '機', '#1F6B45'), ('車與運動', '車', '#7A2648'), ('塑膠布料家居', '塑', '#8A5A00'), ('電機醫材', '電', '#4A5563')]
