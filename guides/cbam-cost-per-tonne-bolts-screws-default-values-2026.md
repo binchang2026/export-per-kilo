@@ -14,7 +14,7 @@ If the factory gives you no verified emissions data, you pay on the EU default v
 | Plain washers | 7318 22 | €136 | €109 | €356 | €303 |
 | Aluminium articles | 7616 99 90 | €92 | €213 | €254 | €384 |
 
-Steel rows are for carbon steel made in a blast furnace. The certificate price is €82.32, the EU price for Q3 2026. The Q4 price comes out on 4 January 2027, so the final 2026 bill will move.
+Steel rows are for carbon steel made in a blast furnace. The certificate price is €82.32, the EU price for Q3 2026, so the table fits goods imported from July to September. Each import uses the price of its own quarter: Q1 75.36 and Q2 75.28 euros, about 8% less. The Q4 price comes out on 4 January 2027.
 
 ## How the number is made
 
@@ -41,7 +41,7 @@ The mark-up on default values goes to 30% from 2028. The free allowance shrinks 
 
 ## What to ask the supplier
 
-Ask for the EU emissions report, checked on site by an accredited verifier. It needs verified data from the wire rod mill too. If the supplier has none, the table above is your cost.
+Ask for the EU emissions report, checked on site by an accredited verifier. For the wire rod, the report can use the mill’s own verified data or the EU default value (Commission Q&A 4.25 and 5.21). If the supplier has no report, the table above is your cost.
 
 This is an estimate, not tax advice. Sources: [Implementing Regulation (EU) 2026/1740, corrected default values](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32026R1740) · [EU certificate prices](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en). Prices and values checked 26 December 2026.
 
