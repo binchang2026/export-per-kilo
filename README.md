@@ -6,7 +6,7 @@ Euros per kilo for 44 products, Taiwan next to China and other suppliers, month 
 
 Got a quote and want to know if it is fair? **[Ask Bin](https://binchang2026.github.io/export-per-kilo/en/#ask-gh)**, free, no account: write the product, the price per piece and the weight. 中文：**[留話給 Bin](https://binchang2026.github.io/export-per-kilo/#ask-gh)**。
 
-**Worked example:** [What CBAM costs per tonne for bolts and screws in 2026 and 2027](guides/cbam-cost-per-tonne-bolts-screws-default-values-2026.md) · 中文：[歐盟客人問 CBAM 碳排，螺絲廠怎麼回](guides/歐盟客人問CBAM碳排-螺絲廠怎麼回-要準備什麼.md)
+**Worked example:** [What CBAM costs per tonne for bolts and screws in 2026 and 2027](guides/cbam-cost-per-tonne-bolts-screws-default-values-2026.md) · 中文：[歐盟客人問 CBAM 碳排，螺絲廠怎麼回](guides/歐盟客人問CBAM碳排-螺絲廠怎麼回-要準備什麼.md) · [台灣製產品在美國被召回 156 件，都壞在哪](guides/台灣製產品在美國被召回-156件都壞在哪-出貨前查什麼.md)
 
 <!-- auto -->
 ## Numbers you can quote
