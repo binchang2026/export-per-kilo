@@ -2,9 +2,7 @@
  "month": "2026-10",
  "fx": {
   "EUR": 1,
-  "USD": 1.1064,
-  "NTD": 33.05,
-  "TWD": 36.567
+  "USD": 1.1064
  },
  "products": {
   "fasteners": {
