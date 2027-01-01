@@ -4,7 +4,7 @@ import csv, html, io, json, os, re, shutil, statistics, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 SITE = 'https://binchang2026.github.io/export-per-kilo/'; OUT = '_site'; KEY = 'b1f3c07e5d924a6e8a40c2d97e61fb35'
-PAGES_DAY = '2026-12-31'      # 版面或文字最後一次改的日子；改了頁面就改這裡。網站地圖的更新日＝資料日期和這個日子取晚的，不會寫到未來
+PAGES_DAY = '2027-01-01'      # 版面或文字最後一次改的日子；改了頁面就改這裡。網站地圖的更新日＝資料日期和這個日子取晚的，不會寫到未來
 def lm(d): return max(d, min(PAGES_DAY, time.strftime('%Y-%m-%d', time.gmtime(time.time() + 28800))))
 E = lambda s: html.escape(str(s), quote=True)
 GROUPS = [('五金工具', '五', '#C8371B'), ('金屬件', '金', '#1D4E9E'), ('機械', '機', '#1F6B45'), ('車與運動', '車', '#7A2648'), ('塑膠布料家居', '塑', '#8A5A00'), ('電機醫材', '電', '#4A5563')]
@@ -174,7 +174,7 @@ def outline(cur):
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 SHIP = '<div class="wv" aria-hidden="true"><svg class="bt0" viewBox="0 0 44 24"><path d="M2 13h40l-6 10H9z"/><path d="M10 5h7v7h-7zM18 5h7v7h-7zM18 0h7v4h-7z" class="k"/><path d="M31 3h6v9h-6z"/></svg></div>'
 def tabs(a): return '<div class="tabs" role="tablist">' + ''.join(f'<button type="button" data-t="{k}"{" class=on" if k == 4 else ""}>{n}</button>' for k, n in zip((3, 4, 5), a)) + '</div>'
-def tail(): return f'<script>window.LG="{L}"</script><script src="{UP()}app.js?v={VER}"></script><script src="{UP()}talk.js?v=4b403aa3" data-site="kilo"></script>{VC}</body></html>'
+def tail(): return f'<script>window.LG="{L}"</script><script src="{UP()}app.js?v={VER}"></script><script src="{UP()}talk.js?v=d039fc2d" data-site="kilo"></script>{VC}</body></html>'
 def nav(prev, nxt, x, path, cp=True): return f'<footer class="z6"><a data-b="PV" href="{prev}">{z("上一頁", "Previous")}</a>{"<span data-b=CP></span>" if cp else ""}<a data-b="NX" href="{nxt}">{z("下一頁", "Next")}</a>{foot(x, path)}</footer>{info(x)}<p class="toast" role="status"></p>'
 ORG = {'@type': 'Person', 'name': 'Bin Chang', 'url': AUTHOR}; EUS = {'isBasedOn': 'https://ec.europa.eu/eurostat/web/international-trade-in-goods', 'license': 'https://ec.europa.eu/eurostat/help/copyright-notice', 'creator': ORG}
 # 英文產品頁直接連到 Factory Check 裡做這種東西的工廠頁；分類對不準的（鎖、五金、電動工具、膠帶）不列，照舊連首頁
